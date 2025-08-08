@@ -31,14 +31,14 @@ export default function MyKeyboard() {
 
   const firstNumberDisplay = () => {
     if (result !== null) {
-        return <Text style={result ? [Styles.screenFirstNumber, {color: myColors.result}] : [Styles.screenFirstNumber, {fontSize: 50, color: myColors.result}]}>{result?.toString()}</Text>; 
+        return <Text style={result < 99999 ? [Styles.screenFirstNumber, {color: myColors.result}] : [Styles.screenFirstNumber, {fontSize: 50, color: myColors.result}]}>{result?.toString()}</Text>; 
     }
     if (firstNumber && firstNumber.length < 6) {
       return <Text style={Styles.screenFirstNumber}>{firstNumber}</Text>;
     }
     if (firstNumber === "") {
       return <Text style={Styles.screenFirstNumber}>{"0"}</Text>;
-    }
+    }a
     if (firstNumber.length > 5 && firstNumber.length < 8) {
       return (
         <Text style={[Styles.screenFirstNumber, { fontSize: 70 }]}>
@@ -118,12 +118,7 @@ export default function MyKeyboard() {
         <Button title="1" onPress={() => handleNumberPress("1")} />
         <Button title="2" onPress={() => handleNumberPress("2")} />
         <Button title="3" onPress={() => handleNumberPress("3")} />
-      
-
         <Button title="+" isBlue onPress={() => handleOperationPress("+")} />
-      </View>
-      <View>
-
       </View>
       <View style={Styles.row}>
         <Button title="." onPress={() => handleNumberPress(".")} />
@@ -132,7 +127,5 @@ export default function MyKeyboard() {
         <Button title="=" isBlue onPress={() => getResult()} />
       </View>
     </View>
-
-
   );
 }
